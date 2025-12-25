@@ -70,6 +70,37 @@ function clearCart() {
   updateCartCount(); 
   renderCartItems(); 
 }
+
+function calculateTotal(cart) {
+  return cart.reduce((total, item) => total + item.price * item.quantity, 0);
+}
+
+document.getElementById("checkoutBtn").addEventListener("click", () => {
+  const cart = getCart();
+  const totalBill = calculateTotal(cart);
+  document.getElementById("total").textContent = "Total Bill: $" + totalBill;
+});
+
+
+//promo function
+document.getElementById("applyPromo").addEventListener("click", () => {
+  const promoCode = document.getElementById("promoCode").value.trim();
+  const cart = getCart();
+  let totalBill = calculateTotal(cart);
+
+  if (promoCode === "ostad10") {
+    totalBill = totalBill * 0.9;
+    alert("Promo code applied! 10% discount.");
+  }else if(promoCode === "ostad50"){
+    totalBill = totalBill * 0.5;
+    alert("Promo code applied! 50% discount.");
+  }else {
+    alert("Invalid promo code.");
+  }
+
+  document.getElementById("total").textContent = "Total Bill: $" + totalBill;
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   updateCartCount();
   renderCartItems();
